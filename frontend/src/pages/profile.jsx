@@ -44,21 +44,21 @@ function Profile() {
   }
 
   return (
-    <div className='bg-[#e8bcf0] h-screen w-full flex justify-center items-center flex-col gap-5 relative'>
-      <div onClick={()=>navigate("/")} className='cursor-pointer absolute left-4 top-4'><IoArrowBackOutline size={40}/></div>
-      <div className='relative h-40 w-40 ' onClick={()=>{image.current.click()}}>
-        <div className='absolute top-30 left-28 bg-[#be2ed6] rounded-full h-7 w-7 flex justify-center items-center shadow-xl '>
-        <div><MdOutlinePhotoCamera size={20}/></div>
+    <div className='bg-[#e8bcf0] min-h-screen w-full flex justify-center items-center flex-col gap-4 md:gap-5 p-4 md:p-0 relative'>
+      <button onClick={()=>navigate("/")} className='cursor-pointer absolute left-4 top-4 text-gray-700 hover:text-gray-900 transition'><IoArrowBackOutline size={32}/></button>
+      <div className='relative h-32 w-32 md:h-40 md:w-40 mt-10 md:mt-0' onClick={()=>{image.current.click()}}>
+        <div className='absolute bottom-0 right-0 bg-[#be2ed6] rounded-full h-8 w-8 md:h-10 md:w-10 flex justify-center items-center shadow-xl cursor-pointer hover:bg-[#a0228a] transition'>
+          <MdOutlinePhotoCamera size={18} className='text-white' />
         </div>
         <img src={frontendimage} className='h-full w-full rounded-full border-3 border-[#be2ed6] shadow-xl'/>
       </div>
-      <form className='flex justify-center items-center flex-col gap-5' onSubmit={handleprofile}>
-        <input type="file" accept='image/*' ref={image} hidden  onChange={handleimage}/>
-        <input placeholder='name'  type="text" className='w-90 px-3 border-2 border-[#be2ed6] bg-white rounded-md py-1 shadow-xl'
+      <form className='flex justify-center items-center flex-col gap-4 w-full max-w-sm' onSubmit={handleprofile}>
+        <input type="file" accept='image/*' ref={image} hidden onChange={handleimage}/>
+        <input placeholder='name' type="text" className='w-full px-3 border-2 border-[#be2ed6] bg-white rounded-md py-2 shadow-xl text-sm md:text-base'
          onChange={(e)=>{setname(e.target.value)}} value={name}/>
-        <input value={userdata.username} type='text' readOnly className='w-90 px-3 border-2 text-gray-500 border-[#be2ed6] bg-white rounded-md py-1 shadow-xl'/>
-        <input value={userdata.email} type="email" readOnly className='w-90 px-3 border-2 text-gray-500 border-[#be2ed6] bg-white rounded-md py-1 shadow-xl'/>
-        <button className=' h-10 w-35 rounded-xl text-center bg-[#be2ed6] shadow-xl cursor-pointer font-bold text-white ' type='submit'>{saving? "saving...":"save profile"}</button>
+        <input value={userdata.username} type='text' readOnly className='w-full px-3 border-2 text-gray-500 border-[#be2ed6] bg-white rounded-md py-2 shadow-xl text-sm md:text-base cursor-not-allowed'/>
+        <input value={userdata.email} type="email" readOnly className='w-full px-3 border-2 text-gray-500 border-[#be2ed6] bg-white rounded-md py-2 shadow-xl text-sm md:text-base cursor-not-allowed'/>
+        <button className='h-10 w-full md:w-32 rounded-xl text-center bg-[#be2ed6] shadow-xl cursor-pointer font-bold text-white text-sm md:text-base hover:bg-[#a0228a] transition' type='submit'>{saving? "saving...":"save profile"}</button>
       </form>
     </div>
   )

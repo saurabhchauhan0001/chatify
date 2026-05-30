@@ -9,4 +9,15 @@ html, body, #root {
 
 body {
   overflow-y: hidden;
+  overflow-x: hidden;
+}
+
+/* Responsive improvements */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure proper touch interactions on mobile */
+input, button, textarea, select {
+  font-size: 16px; /* Prevents zoom on iOS focus */
 }

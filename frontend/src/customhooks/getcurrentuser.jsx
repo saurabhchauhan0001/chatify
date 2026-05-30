@@ -1,26 +1,3 @@
-// import { useDispatch, useSelector } from "react-redux"
-// import {useEffect} from "react"
-// import axios from "axios"
-// import { setuserdata } from "../redux/user_slice.js"
-
-//  let Getcurrentuser=async ()=>{
-//     let dispatch=useDispatch()
-//     let {userdata}=useSelector(state=>state.user)
-//     useEffect(()=>{
-//         let fetchuser=async()=>{
-//             try{
-//                 let result=await axios.get("http://localhost:8000/api/currentuser",{withCredentials:true})
-//                 dispatch(setuserdata(result.data))
-//             }catch(error){
-//                 console.log(error)
-//             }
-//         }
-//         fetchuser()
-//     },[userdata])
-//  }
-
-//  export default Getcurrentuser
-
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import axios from "axios";
@@ -39,12 +16,12 @@ const useCurrentUser = () => {
                 );
                 dispatch(setuserdata(result.data));
             } catch (error) {
-                console.log(error);
+                console.log("Error fetching current user:", error);
             }
         };
 
         fetchuser();
-    }, [dispatch]); // ❗ only dispatch here
+    }, [dispatch]);
 
     return userdata;
 };

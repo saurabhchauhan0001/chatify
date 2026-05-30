@@ -2,19 +2,19 @@ import React from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Signup from './pages/signup.jsx'
 import Signin from './pages/signin.jsx'
-import Getcurrentuser from './customhooks/getcurrentuser.jsx'
+import useCurrentUser from './customhooks/getcurrentuser.jsx'
 import { useDispatch, useSelector } from 'react-redux'
 import Profile from './pages/profile.jsx'
 import Home from './pages/home.jsx'
-import Getothertusers from './customhooks/getotherusers.jsx'
+import useOtherUsers from './customhooks/getotherusers.jsx'
 import Getmessages from './customhooks/getmessages.jsx'
 import { useEffect, useState } from 'react'
 import io from "socket.io-client"
 import { setonlineusers, setsocket } from './redux/user_slice.js'
 
 function App() {
-  Getcurrentuser()
-  Getothertusers()
+  useCurrentUser()
+  useOtherUsers()
   Getmessages()
   let {userdata,socket,onlineusers,selecteduser,otherusers}=useSelector(state=>state.user)
   let dispatch=useDispatch()

@@ -6,24 +6,22 @@ export let signup=async(req,res)=>{
     try{
         let{username,email,password}=req.body
 
-          let existinguser1=await User.findOne({email})
-
-          if(password.length!=6){
-            return res.status(400).json({message:"password must contain 6 character or number"})
+          if(!username || !email || !password){
+            return res.status(400).json({message:"Please provide username, email and password"})
           }
 
+          if(password.length < 6){
+            return res.status(400).json({message:"Password must be at least 6 characters"})
+          }
 
+          let existinguser1=await User.findOne({email})
           if(existinguser1){
-            return res.status(400).json({message:"this email is already exist"})
+            return res.status(400).json({message:"This email already exists"})
           }
 
            let existinguser2=await User.findOne({username})
           if(existinguser2){
-            return res.status(400).json({message:"this username is already exist"})
-          }
-
-          if(!username || !email || !password){
-            return res.status(400).json({message:"send all the detail"})
+            return res.status(400).json({message:"This username already exists"})
           }
 
           let hashpassword=await bcrypt.hash(password,10)
@@ -52,13 +50,13 @@ export let signin=async(req,res)=>{
   try{
         let{email,password}=req.body
 
-          let existinguser=await User.findOne({email})
-          if(!existinguser){
-            return res.status(400).json({message:"user does not exist"})
+          if(!email || !password){
+            return res.status(400).json({message:"Please provide email and password"})
           }
 
-          if(!email || !password){
-            return res.status(400).json({message:"send all the detail"})
+          let existinguser=await User.findOne({email})
+          if(!existinguser){
+            return res.status(400).json({message:"User does not exist"})
           }
 
           let match= await bcrypt.compare(password,existinguser.password)

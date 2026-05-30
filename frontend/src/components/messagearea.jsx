@@ -12,7 +12,7 @@ import Recivemessage from './recivemessage';
 import axios from 'axios';
 import { addmessage, setmessagedata } from '../redux/message_slice';
 
-function Messagearea() {
+function Messagearea({ setSidebarOpen }) {
 
   let{selecteduser,userdata,socket}=useSelector(state=>state.user)
   let dispatch=useDispatch()
@@ -60,56 +60,59 @@ function Messagearea() {
   }
 
   return (
-    <div  className=' w-[70%]  h-screen border-r-2 bg-[#e8bcf0] relative'>
-      {selecteduser && (
+    <div className='w-full md:w-[70%] h-screen border-r-2 bg-[#e8bcf0] relative flex flex-col'>
+      {!selecteduser ? (
+        <div className='h-full flex items-center justify-center'>
+          <div className='text-center text-gray-500'>
+            <p className='text-lg md:text-2xl font-semibold'>Select a user to start chatting</p>
+          </div>
+        </div>
+      ) : (
         <div className='h-full flex flex-col'>
-          <div className='h-[12%] w-full bg-[#ae0eb6] shadow-xl  rounded-b-[30px] 
-        flex items-center gap-3'>
-          <div  className='cursor-pointer text-white ml-3' onClick={()=>{dispatch(setselecteduser(null))}}><IoArrowBackOutline size={40}/></div>
-           <img src={selecteduser? selecteduser.image:dp} className='h-12 w-12 rounded-full shadow-xl cursor-pointer'/>
-           <div className='font-semibold text-white'>{selecteduser? selecteduser.name:"user"}</div>
-        </div>
-<div className='w-full flex-1 overflow-auto pb-3'>
-        {messagedata?.map((mess) =>
-  mess.sender === userdata._id ? (
-    <div key={mess._id} className='w-full mt-3 px-3 flex justify-end'>
-          <Sendemessage  message={mess.message}/>
+          <div className='h-[12%] md:h-[10%] w-full bg-[#ae0eb6] shadow-xl rounded-b-[30px] flex items-center gap-3 px-3 md:px-0'>
+            <button onClick={() => {
+              dispatch(setselecteduser(null))
+              setSidebarOpen?.(true)
+            }} className='md:hidden text-white'>
+              <IoArrowBackOutline size={28}/>
+            </button>
+            <img src={selecteduser?.image || dp} className='h-10 w-10 md:h-12 md:w-12 rounded-full shadow-xl cursor-pointer flex-shrink-0'/>
+            <div className='font-semibold text-white text-sm md:text-base truncate'>{selecteduser?.name || "user"}</div>
           </div>
-  ) : (
-    <div key={mess._id} className='w-full mt-3 px-3'>
-             <Recivemessage message={mess.message}/>
+          <div className='w-full flex-1 overflow-y-auto pb-2 md:pb-3'>
+            {messagedata?.map((mess) =>
+      mess.sender === userdata._id ? (
+        <div key={mess._id} className='w-full mt-2 md:mt-3 px-2 md:px-3 flex justify-end'>
+              <Sendemessage message={mess.message}/>
+              </div>
+      ) : (
+        <div key={mess._id} className='w-full mt-2 md:mt-3 px-2 md:px-3'>
+                 <Recivemessage message={mess.message}/>
+              </div>
+      )
+    )}
           </div>
-  )
-)}
-</div>
-
-          {showpicker && (
-          <div className='absolute top-67 shadow-lg'>
-            <EmojiPicker width={250} height={350} onEmojiClick={onemogiclick}/>
+          <div className='h-auto md:h-[15%] w-full bg-[#be2ed6] shadow-2xl rounded-t-[30px] flex items-center gap-2 px-2 md:px-4 py-2 md:py-3'>
+            {showpicker && <div className='absolute bottom-20 md:bottom-24 left-0 md:left-auto'><EmojiPicker onEmojiClick={onemogiclick}/></div>}
+            <button className='h-8 w-8 md:h-10 md:w-10 rounded-full bg-white shadow-xl flex justify-center items-center cursor-pointer flex-shrink-0' 
+            onClick={()=>setshowpicker(prev=>!prev)}>
+              <RiEmojiStickerLine size={18} md:size={20}/>
+            </button>
+            <input 
+              type="text" 
+              placeholder='type message...' 
+              className='flex-1 bg-white shadow-xl rounded-full pl-3 h-8 md:h-10 text-sm md:text-base border-none focus:outline-none'
+              value={input}
+              onChange={(e)=>setinput(e.target.value)}
+              onKeyPress={(e)=>e.key==='Enter' && handlemessage()}
+            />
+            <button className='h-8 w-8 md:h-10 md:w-10 rounded-full bg-white shadow-xl flex justify-center items-center cursor-pointer flex-shrink-0' 
+            onClick={handlemessage}>
+              <IoSend size={18} className='text-[#be2ed6]' md:size={20}/>
+            </button>
           </div>
-        )}
-
-        <div className='h-16 w-full flex justify-center items-center'>
-           <form className='bg-[#ae0eb6] h-12 w-[70%] rounded-full shadow-lg flex gap-5'
-            onSubmit={handlemessage}>
-            <div className='mt-2.5 ml-2.5' onClick={()=> setshowpicker(prev=>!prev)}>
-              <RiEmojiStickerLine size={30}/>
-            </div>
-            <input type="text" placeholder='Message' className='w-full placeholder-white outline-none' 
-            onChange={(e)=>setinput(e.target.value)} value={input}/>
-            <button type="submit" className='mt-2.5 mr-2.5 cursor-pointer'><IoSend size={25}/></button>
-           </form>
-        </div>
-        </div>
-        
-      )}
-      {!selecteduser && (
-        <div className='flex justify-center items-center flex-col h-full w-full'>
-          <h1 className='font-bold text-2xl'>Welcome to Chatify</h1>
-        <h2 className='font-semibold text-lg'>Chat with Friends !</h2>
         </div>
       )}
-      
     </div>
   )
 }
